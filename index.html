@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Carplug.qa — Cars for Sale in Doha, Qatar</title>
+<meta name="description" content="Carplug.qa — used cars for sale in Doha, Qatar. Viewings in Doha, Qatar. Call or WhatsApp 33449699 or 33449155, or email carplug.qa@gmail.com." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, a.btn, select, input { min-height: 2.25rem; }
+  :root{
+    --bg:#f4f2ee; --surface:#ffffff; --surface2:#ece8e0; --ink:#17130f; --muted:#6b6257;
+    --line:#ddd5c7; --maroon:#8a1538; --maroon-ink:#ffffff; --amber:#e8a33d;
+    --hero-bg:#14100d; --hero-ink:#f7f1e6; --hero-muted:#c9bda9;
+    --wa:#1faa55; --shadow:0 10px 30px rgba(23,19,15,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12100e; --surface:#1d1a16; --surface2:#27221c; --ink:#f3ede2; --muted:#b3a893;
+      --line:#38312a; --maroon:#c22a52; --amber:#e8a33d;
+      --hero-bg:#0b0908; --hero-ink:#f7f1e6; --hero-muted:#c9bda9;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;
+    padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+  @media(min-width:760px){ body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));} }
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:var(--hero-bg);color:var(--hero-ink);border-bottom:3px solid var(--maroon)}
+  .bar{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .logo{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;text-decoration:none;line-height:1}
+  .logo span{color:var(--amber)}
+  .logo small{display:block;font-size:12px;letter-spacing:.28em;color:var(--hero-muted);font-weight:500}
+  nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+  nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+  nav a:hover{background:rgba(255,255,255,.08)}
+  @media(max-width:640px){ nav a.hideS{display:none} .logo{font-size:25px} }
+  .callbtn{background:var(--maroon);color:#fff!important;border-radius:999px;padding:10px 16px!important}
+
+  /* Hero */
+  .hero{background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;position:relative}
+  .hero .wrap{padding:52px 20px 0;position:relative;z-index:2}
+  .hero .ar{color:var(--amber);font-size:19px;font-weight:600}
+  .hero h1{font-size:clamp(52px,10vw,104px);line-height:.92;margin:10px 0 14px;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p.lead{font-size:clamp(17px,2.4vw,21px);color:var(--hero-muted);max-width:620px;margin:0 0 26px;line-height:1.45}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:38px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:17px;
+    padding:13px 22px;border-radius:999px;border:2px solid transparent;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-ghost{border-color:rgba(247,241,230,.45);color:var(--hero-ink)}
+  .btn-maroon{background:var(--maroon);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(247,241,230,.16)}
+  .stat{padding:18px 14px 20px;border-left:1px solid rgba(247,241,230,.16)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(26px,4.5vw,40px);display:block;line-height:1;color:var(--amber)}
+  .stat span{color:var(--hero-muted);font-size:14px}
+  @media(max-width:640px){ .stats{grid-template-columns:1fr 1fr} .stat:nth-child(3){border-left:none;padding-left:0} }
+
+  /* Controls */
+  section{padding:48px 0}
+  .sec-head{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .sec-head h2{font-size:clamp(36px,6vw,54px);margin:0;line-height:1}
+  .sec-head p{margin:0;color:var(--muted);font-size:17px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:9px 18px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+  .controls .spacer{flex:1}
+  .search, .sort{background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:9px 16px;font:inherit;font-size:16px}
+  .search{min-width:180px}
+  .count{color:var(--muted);font-weight:600;margin:0 0 16px}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  @media(max-width:420px){ .grid{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .art{height:150px;display:flex;align-items:flex-end;justify-content:center;position:relative;padding:18px 18px 8px}
+  .art svg{width:88%;max-width:300px;height:auto}
+  .art .year{position:absolute;top:12px;left:14px;font-family:"Barlow Condensed",sans-serif;font-weight:700;
+    font-size:20px;background:rgba(0,0,0,.55);color:#fff;padding:2px 10px;border-radius:999px}
+  .art .tag{position:absolute;top:12px;right:14px;font-weight:700;font-size:13px;background:var(--amber);
+    color:#231806;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .body h3{font-size:27px;margin:0;line-height:1.05}
+  .meta{color:var(--muted);font-size:15.5px;margin:0}
+  .notes{font-size:15.5px;line-height:1.45;margin:4px 0 0;color:var(--ink)}
+  .price{margin-top:auto;padding-top:12px;display:flex;align-items:baseline;gap:8px}
+  .price b{font-family:"Barlow Condensed",sans-serif;font-size:34px;color:var(--maroon);line-height:1}
+  .price span{color:var(--muted);font-weight:600}
+  .actions{display:flex;gap:10px;margin-top:12px}
+  .actions a{flex:1;justify-content:center;font-size:16px;padding:11px 10px}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:18px;padding:44px 0}
+
+  /* About / steps */
+  .about{background:var(--surface2);border-block:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+  @media(max-width:760px){ .about-grid{grid-template-columns:1fr} }
+  .about h2{font-size:clamp(34px,5.5vw,50px);margin:0 0 12px;line-height:1}
+  .about p{font-size:17.5px;line-height:1.55;margin:0 0 14px}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px}
+  .steps b.num{font-family:"Barlow Condensed",sans-serif;font-size:30px;color:var(--maroon);line-height:1}
+  .steps h3{margin:0 0 3px;font-size:21px}
+  .steps p{margin:0;font-size:15.5px;color:var(--muted)}
+
+  /* Contact */
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(38px,7vw,64px);margin:0 0 10px;line-height:1}
+  .contact p{color:var(--muted);font-size:18px;margin:0 auto 24px;max-width:560px;line-height:1.5}
+  .contact .cta{justify-content:center;padding-bottom:0}
+  .socials{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .socials a{text-decoration:none;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:10px 18px;background:var(--surface)}
+  footer{background:var(--hero-bg);color:var(--hero-muted);padding:30px 0 36px;font-size:15px}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  footer .logo{color:var(--hero-ink);font-size:24px}
+  footer span{margin-left:auto}
+  @media(max-width:640px){ footer span{margin-left:0} }
+
+  /* Mobile action bar */
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:10px;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .actionbar a{flex:1;justify-content:center}
+  @media(max-width:759px){ .actionbar{display:flex} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Carplug<span>.qa</span><small>Doha · Qatar</small></a>
+    <nav aria-label="Main">
+      <a class="hideS" href="#cars">Cars for sale</a>
+      <a class="hideS" href="#about">About</a>
+      <a class="hideS" href="#contact">Contact</a>
+      <a class="callbtn" href="tel:+97433449699">Call 33449699</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="ar" lang="ar" dir="rtl" style="text-align:left">سيارات للبيع في قطر</p>
+    <h1>Cars for sale<br>in <em>Doha, Qatar</em></h1>
+    <p class="lead">I'm Simon — cars, vlogs &amp; everything around them. Browse what's in stock right now, then call or WhatsApp me to come see it in Doha, Qatar.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/97433449699?text=Hi%20Simon%2C%20I%20saw%20your%20cars%20on%20Carplug.qa" target="_blank" rel="noopener">WhatsApp 33449699</a>
+      <a class="btn btn-ghost" href="#cars">Browse 13 cars ↓</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>cars in stock now</span></div>
+      <div class="stat"><b>QAR 15k–88k</b><span>price range</span></div>
+      <div class="stat"><b>Doha, Qatar</b><span>viewing location</span></div>
+      <div class="stat"><b>Call / WhatsApp</b><span>fastest reply: 33449699</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="cars">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>In stock now</h2>
+      <p>Prices in Qatari riyals. Tap WhatsApp on any car to ask about it.</p>
+    </div>
+
+    <div class="controls" role="group" aria-label="Filter cars">
+      <button class="chip" data-filter="all" aria-pressed="true">All cars</button>
+      <button class="chip" data-filter="suv" aria-pressed="false">SUVs &amp; 4x4</button>
+      <button class="chip" data-filter="pickup" aria-pressed="false">Pickups</button>
+      <button class="chip" data-filter="coupe" aria-pressed="false">Coupes &amp; hatchbacks</button>
+      <button class="chip" data-filter="under35" aria-pressed="false">Under QAR 35,000</button>
+      <span class="spacer"></span>
+      <input class="search" id="search" type="search" placeholder="Search model…" aria-label="Search model">
+      <select class="sort" id="sort" aria-label="Sort cars">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="km-asc">Lowest mileage</option>
+        <option value="year-desc">Newest first</option>
+      </select>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>Simon · Carplug.qa</h2>
+      <p>Cars, reviews, daily life and adventures from Doha — that's the vlog. This page is the for-sale side of it: the cars I actually have right now, with honest asking prices.</p>
+      <p>I'm semi-active on Facebook, so for a faster reply call or WhatsApp <a href="tel:+97433449699"><strong>33449699</strong></a>. Viewings are in <strong>Doha, Qatar</strong>.</p>
+      <p>Follow the journey on Instagram <a href="https://www.instagram.com/carplug.qa" target="_blank" rel="noopener"><strong>@carplug.qa</strong></a> — walkarounds, buying and selling tips, and Doha life.</p>
+    </div>
+    <ol class="steps">
+      <li><b class="num">1</b><div><h3>Pick a car</h3><p>Tap WhatsApp on the car you like — the message is already written for you.</p></div></li>
+      <li><b class="num">2</b><div><h3>Come see it</h3><p>Viewings in Doha, Qatar. Call 33449699 to arrange a time.</p></div></li>
+      <li><b class="num">3</b><div><h3>Agree a price</h3><p>Serious buyers welcome — talk to me directly, no middlemen.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Seen one you like?</h2>
+    <p>Call or WhatsApp me on 33449699 — that's the fastest way to reach me. You can also call my secondary number 33449155 or email carplug.qa@gmail.com. Viewings in Doha, Qatar.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/97433449699?text=Hi%20Simon%2C%20I%20saw%20your%20cars%20on%20Carplug.qa" target="_blank" rel="noopener">WhatsApp 33449699</a>
+      <a class="btn btn-maroon" href="tel:+97433449699">Call 33449699</a>
+      <a class="btn btn-outline" href="tel:+97433449155">Call 33449155</a>
+      <a class="btn btn-outline" href="mailto:carplug.qa@gmail.com">carplug.qa@gmail.com</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.instagram.com/carplug.qa" target="_blank" rel="noopener">Instagram @carplug.qa</a>
+      <a href="https://www.facebook.com/profile.php?id=61597308704385" target="_blank" rel="noopener">Carplug.qa on Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Carplug<span>.qa</span></a>
+    <span>Simon · Doha, Qatar · <a href="tel:+97433449699">33449699</a> / <a href="tel:+97433449155">33449155</a> · <a href="mailto:carplug.qa@gmail.com">carplug.qa@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="actionbar">
+  <a class="btn btn-maroon" href="tel:+97433449699">Call</a>
+  <a class="btn btn-wa" href="https://wa.me/97433449699?text=Hi%20Simon%2C%20I%20saw%20your%20cars%20on%20Carplug.qa" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+var CARS = [
+  {year:2018, name:"Volkswagen Golf MK7.5", price:88000, km:66000, type:"hatch", cat:"coupe", tag:"Low km", notes:"The newest-feeling hatch in stock — just 66,000 km."},
+  {year:2014, name:"Toyota Land Cruiser VX-R", price:85000, km:308000, type:"suv", cat:"suv", notes:"The big one. VX-R trim Land Cruiser, ready for the desert and the school run."},
+  {year:2021, name:"BMW 218i", price:78000, km:62000, type:"coupe", cat:"coupe", tag:"Low km", notes:"2021 coupe with only 62,000 km — the youngest car in stock."},
+  {year:2019, name:"Mercedes-Benz C300 Coupe", price:73000, km:95000, type:"coupe", cat:"coupe", tag:"Negotiable", notes:"C300 Coupe, 95,000 km. Price negotiable for serious buyers."},
+  {year:2014, name:"Lexus LX 570", price:68000, km:408000, type:"suv", cat:"suv", notes:"LX 570 luxury SUV — Land Cruiser bones, Lexus comfort."},
+  {year:2006, name:"Toyota Land Cruiser GX-R Limited", price:48000, km:255000, type:"suv", cat:"suv", notes:"GX-R Limited — the classic shape everyone in Qatar wants."},
+  {year:2015, name:"GMC Sierra SLT Z71 4x4", price:35000, km:381000, type:"pickup", cat:"pickup", notes:"SLT Z71 4x4 crew cab pickup. Big presence, honest price."},
+  {year:2015, name:"Toyota Sequoia SR5 4x4", price:32000, km:261000, type:"suv", cat:"suv", notes:"SR5 4x4 — eight seats of Toyota V8 family hauler."},
+  {year:2016, name:"Dodge Ram 1500 SLT HEMI 4x4", price:32000, km:271000, type:"pickup", cat:"pickup", tag:"Negotiable", notes:"Grey Crew Cab HEMI, excellent condition, 98% original paint, 8 months' istimara."},
+  {year:2014, name:"Nissan Tiida Hatchback Sport", price:26000, km:115000, type:"hatch", cat:"coupe", notes:"Top-tier full option with push-button start, 115,000 km, 1 year's istimara."},
+  {year:2016, name:"Nissan Pickup Double Cab", price:22000, km:338000, type:"pickup", cat:"pickup", notes:"Manual petrol double cab. No accidents, engine/gear/chassis excellent, AC 100%, 8 months' istimara."},
+  {year:2010, name:"Ford Expedition XLT 4x4", price:16000, km:null, miles:200010, type:"suv", cat:"suv", notes:"XLT 4x4, excellent condition, recently serviced, no accidents, 8 months' istimara."},
+  {year:2014, name:"Mitsubishi Lancer", price:15000, km:205000, type:"sedan", cat:"sedan", tag:"Cheapest", notes:"The budget pick — a running, driving Lancer for QAR 15,000."}
+];
+
+var ART = {
+  suv:    {bg:"linear-gradient(135deg,#3d2b1f,#17130f)", body:"#e8a33d"},
+  pickup: {bg:"linear-gradient(135deg,#14342b,#0d1713)", body:"#7fd1a8"},
+  coupe:  {bg:"linear-gradient(135deg,#4a1024,#1c0a11)", body:"#f2b8c6"},
+  hatch:  {bg:"linear-gradient(135deg,#1d2c4d,#0e1524)", body:"#a8c6f2"},
+  sedan:  {bg:"linear-gradient(135deg,#3a3a35,#171713)", body:"#e6e2d4"}
+};
+var SHAPES = {
+  suv:'<path d="M14 78 L20 46 Q22 38 32 37 L58 34 L74 16 Q78 11 86 11 L168 11 Q176 11 181 17 L196 35 L238 40 Q252 42 254 54 L255 78 L232 78 A24 24 0 0 0 184 78 L96 78 A24 24 0 0 0 48 78 Z"/><rect x="84" y="18" width="38" height="16" rx="3" fill="rgba(0,0,0,.35)"/><rect x="130" y="18" width="40" height="16" rx="3" fill="rgba(0,0,0,.35)"/>',
+  pickup:'<path d="M12 78 L14 50 Q15 43 24 42 L84 40 L104 18 Q108 13 116 13 L158 13 Q165 13 168 19 L176 40 L246 40 Q256 40 256 50 L256 78 L233 78 A24 24 0 0 0 185 78 L97 78 A24 24 0 0 0 49 78 Z"/><rect x="112" y="20" width="46" height="17" rx="3" fill="rgba(0,0,0,.35)"/>',
+  coupe:'<path d="M10 78 Q12 60 34 54 L78 46 Q104 24 142 22 Q182 22 206 44 L240 52 Q256 56 256 70 L256 78 L233 78 A24 24 0 0 0 185 78 L97 78 A24 24 0 0 0 49 78 Z"/><path d="M92 44 Q114 28 142 27 Q172 27 194 44 Z" fill="rgba(0,0,0,.35)"/>',
+  hatch:'<path d="M14 78 Q14 58 38 52 L76 45 L98 20 Q103 14 112 14 L176 14 Q186 14 192 22 L210 46 L238 52 Q254 56 254 70 L254 78 L231 78 A24 24 0 0 0 183 78 L95 78 A24 24 0 0 0 47 78 Z"/><rect x="106" y="21" width="34" height="17" rx="3" fill="rgba(0,0,0,.35)"/><rect x="148" y="21" width="36" height="17" rx="3" fill="rgba(0,0,0,.35)"/>',
+  sedan:'<path d="M10 78 Q12 60 36 55 L80 48 L104 26 Q109 21 118 21 L168 21 Q177 21 183 27 L202 47 L238 53 Q254 57 254 70 L254 78 L231 78 A24 24 0 0 0 183 78 L95 78 A24 24 0 0 0 47 78 Z"/><rect x="112" y="27" width="30" height="15" rx="3" fill="rgba(0,0,0,.35)"/><rect x="150" y="27" width="30" height="15" rx="3" fill="rgba(0,0,0,.35)"/>'
+};
+
+function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function waLink(car){
+  var msg = "Hi Simon, I'm interested in your " + car.year + " " + car.name +
+            " (QAR " + fmt(car.price) + ") on Carplug.qa. Is it still available?";
+  return "https://wa.me/97433449699?text=" + encodeURIComponent(msg);
+}
+function cardHTML(car){
+  var a = ART[car.type];
+  var mileage = car.km ? fmt(car.km) + " km" : fmt(car.miles) + " miles";
+  return '<article class="card">' +
+    '<div class="art" style="background:' + a.bg + '" aria-hidden="true">' +
+      '<span class="year">' + car.year + '</span>' +
+      (car.tag ? '<span class="tag">' + car.tag + '</span>' : '') +
+      '<svg viewBox="0 0 268 104" fill="' + a.body + '">' + SHAPES[car.type] +
+      '<circle cx="72" cy="78" r="17" fill="#14100d"/><circle cx="72" cy="78" r="8" fill="#cfc8ba"/>' +
+      '<circle cx="209" cy="78" r="17" fill="#14100d"/><circle cx="209" cy="78" r="8" fill="#cfc8ba"/></svg>' +
+    '</div>' +
+    '<div class="body">' +
+      '<h3>' + car.year + ' ' + car.name + '</h3>' +
+      '<p class="meta">' + mileage + ' · Doha, Qatar</p>' +
+      '<p class="notes">' + car.notes + '</p>' +
+      '<div class="price"><b>QAR ' + fmt(car.price) + '</b>' +
+        (car.tag === "Negotiable" ? '<span>negotiable</span>' : '') + '</div>' +
+      '<div class="actions">' +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(car) + '">WhatsApp</a>' +
+        '<a class="btn btn-outline" href="tel:+97433449699">Call</a>' +
+      '</div>' +
+    '</div></article>';
+}
+
+var state = {filter:"all", query:"", sort:"featured"};
+function render(){
+  var list = CARS.filter(function(c){
+    if (state.filter === "under35" && c.price > 35000) return false;
+    if (state.filter !== "all" && state.filter !== "under35" && c.cat !== state.filter) return false;
+    if (state.query && (c.year + " " + c.name).toLowerCase().indexOf(state.query) === -1) return false;
+    return true;
+  });
+  if (state.sort === "price-asc") list.sort(function(a,b){return a.price-b.price;});
+  if (state.sort === "price-desc") list.sort(function(a,b){return b.price-a.price;});
+  if (state.sort === "year-desc") list.sort(function(a,b){return b.year-a.year;});
+  if (state.sort === "km-asc") list.sort(function(a,b){
+    var ka = a.km || Math.round(a.miles*1.609), kb = b.km || Math.round(b.miles*1.609);
+    return ka-kb;
+  });
+  document.getElementById("grid").innerHTML = list.length
+    ? list.map(cardHTML).join("")
+    : '<p class="empty">No cars match that — try another filter, or WhatsApp me on 33449699 and ask what\'s coming in.</p>';
+  document.getElementById("count").textContent =
+    "Showing " + list.length + " of " + CARS.length + " cars";
+}
+
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+    chip.setAttribute("aria-pressed","true");
+    state.filter = chip.getAttribute("data-filter");
+    render();
+  });
+});
+document.getElementById("search").addEventListener("input", function(e){
+  state.query = e.target.value.trim().toLowerCase(); render();
+});
+document.getElementById("sort").addEventListener("change", function(e){
+  state.sort = e.target.value; render();
+});
+render();
+</script>
+</body>
+</html>
