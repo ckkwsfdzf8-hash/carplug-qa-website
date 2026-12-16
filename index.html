@@ -161,10 +161,10 @@
     <p class="lead">I'm Simon — cars, vlogs &amp; everything around them. Browse what's in stock right now, then call or WhatsApp me to come see it in Doha, Qatar.</p>
     <div class="cta">
       <a class="btn btn-wa" href="https://wa.me/97433449699?text=Hi%20Simon%2C%20I%20saw%20your%20cars%20on%20Carplug.qa" target="_blank" rel="noopener">WhatsApp 33449699</a>
-      <a class="btn btn-ghost" href="#cars">Browse 13 cars ↓</a>
+      <a class="btn btn-ghost" href="#cars">Browse 14 cars ↓</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>13</b><span>cars in stock now</span></div>
+      <div class="stat"><b>14</b><span>cars in stock now</span></div>
       <div class="stat"><b>QAR 15k–88k</b><span>price range</span></div>
       <div class="stat"><b>Doha, Qatar</b><span>viewing location</span></div>
       <div class="stat"><b>Call / WhatsApp</b><span>fastest reply: 33449699</span></div>
@@ -250,10 +250,11 @@
 var CARS = [
   {year:2018, name:"Volkswagen Golf MK7.5", price:88000, km:66000, type:"hatch", cat:"coupe", tag:"Low km", notes:"The newest-feeling hatch in stock — just 66,000 km."},
   {year:2014, name:"Toyota Land Cruiser VX-R", price:85000, km:308000, type:"suv", cat:"suv", notes:"The big one. VX-R trim Land Cruiser, ready for the desert and the school run."},
-  {year:2021, name:"BMW 218i", price:78000, km:62000, type:"coupe", cat:"coupe", tag:"Low km", notes:"2021 coupe with only 62,000 km — the youngest car in stock."},
   {year:2019, name:"Mercedes-Benz C300 Coupe", price:73000, km:95000, type:"coupe", cat:"coupe", tag:"Negotiable", notes:"C300 Coupe, 95,000 km. Price negotiable for serious buyers."},
+  {year:2021, name:"BMW 218i", price:72000, km:62000, type:"coupe", cat:"coupe", tag:"Price reduced", notes:"Grey 2021 coupe with only 62,000 km — now reduced to QAR 72,000."},
   {year:2014, name:"Lexus LX 570", price:68000, km:408000, type:"suv", cat:"suv", notes:"LX 570 luxury SUV — Land Cruiser bones, Lexus comfort."},
   {year:2006, name:"Toyota Land Cruiser GX-R Limited", price:48000, km:255000, type:"suv", cat:"suv", notes:"GX-R Limited — the classic shape everyone in Qatar wants."},
+  {year:2023, name:"Kia Carens GL Prestige 7-Seater", price:43000, km:62000, type:"suv", cat:"suv", tag:"Negotiable", link:"https://www.facebook.com/marketplace/item/2941406376235480", notes:"White 7-seater family MPV, 1.5L petrol 4-cylinder automatic. 8-inch touchscreen, rear AC, part-leather seats, 1 year's istimara."},
   {year:2015, name:"GMC Sierra SLT Z71 4x4", price:35000, km:381000, type:"pickup", cat:"pickup", notes:"SLT Z71 4x4 crew cab pickup. Big presence, honest price."},
   {year:2015, name:"Toyota Sequoia SR5 4x4", price:32000, km:261000, type:"suv", cat:"suv", notes:"SR5 4x4 — eight seats of Toyota V8 family hauler."},
   {year:2016, name:"Dodge Ram 1500 SLT HEMI 4x4", price:32000, km:271000, type:"pickup", cat:"pickup", tag:"Negotiable", notes:"Grey Crew Cab HEMI, excellent condition, 98% original paint, 8 months' istimara."},
@@ -305,6 +306,7 @@ function cardHTML(car){
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(car) + '">WhatsApp</a>' +
         '<a class="btn btn-outline" href="tel:+97433449699">Call</a>' +
       '</div>' +
+      (car.link ? '<a class="btn btn-outline" style="justify-content:center;margin-top:10px;font-size:16px;padding:11px 10px" target="_blank" rel="noopener" href="' + car.link + '">View on Marketplace</a>' : '') +
     '</div></article>';
 }
 
